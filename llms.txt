@@ -1,0 +1,75 @@
+# Stecanotis
+
+> Transformateur de non-tissés techniques à Bruille-Saint-Amand (Nord, France) : lingettes, seaux distributeurs, dégraissants, disques, mousses et ponceuses pour les professionnels. Téléphone 03 27 21 53 25, info@stecanotis.com.
+
+## Cuisine et hôtellerie
+
+- [Haccpro 80](https://chrisbkr0210.github.io/stecanotis/produits/haccpro-80.html) : La lavette de cuisine et de soins, à jeter après usage
+- [Haccpro 50](https://chrisbkr0210.github.io/stecanotis/produits/haccpro-50.html) : La lavette légère, blanche ou rayée de couleur
+- [Seauclean à sec](https://chrisbkr0210.github.io/stecanotis/produits/seauclean-a-sec.html) : Un seau, un couvercle, une lingette à la fois
+- [Polynet blanc](https://chrisbkr0210.github.io/stecanotis/produits/polynet-blanc.html) : Essuie la graisse, même avec un solvant
+- [Netotex 1 AL](https://chrisbkr0210.github.io/stecanotis/produits/netotex-1-al.html) : Essuyage doux, en feuilles, serviettes ou rouleaux
+- [Lavettes NT micro +](https://chrisbkr0210.github.io/stecanotis/produits/lavettes-nt-micro.html) : Pour les vitres et les plastiques fragiles
+- [Recharges pour Seauclean](https://chrisbkr0210.github.io/stecanotis/produits/recharges-pour-seauclean.html) : Des rouleaux pour remplir le seau
+- [Abrasifs de récurage](https://chrisbkr0210.github.io/stecanotis/produits/abrasifs-de-recurage.html) : Du doux à l’intensif, en rouleaux de 3 ou 5 mètres
+- [Senteurs et sanitaires](https://chrisbkr0210.github.io/stecanotis/produits/senteurs-et-sanitaires.html) : Blocs, gels, diffuseurs et cubes
+- [Distributeurs de papier](https://chrisbkr0210.github.io/stecanotis/produits/distributeurs-de-papier.html) : Pour rouleaux, gros rouleaux et feuilles
+- [Boîtes distributrices](https://chrisbkr0210.github.io/stecanotis/produits/boites-distributrices.html) : Six tailles de boîtes pour vos lingettes
+- [Bac de tri](https://chrisbkr0210.github.io/stecanotis/produits/bac-de-tri.html) : Trois bacs pour trier les déchets
+
+## Hôpital
+
+- [Lavettes aiguilletées](https://chrisbkr0210.github.io/stecanotis/produits/lavettes-aiguilletees.html) : Des lavettes au code couleur
+- [Netotex 1 MED](https://chrisbkr0210.github.io/stecanotis/produits/netotex-1-med.html) : Essuyage doux, très absorbant
+
+## Carrosserie et peinture
+
+- [Tack Rag](https://chrisbkr0210.github.io/stecanotis/produits/tack-rag.html) : Le tampon de coton qui retient la poussière
+- [Polynet bleu et blanc](https://chrisbkr0210.github.io/stecanotis/produits/polynet-bleu-et-blanc.html) : Dégraisse la carrosserie avant peinture
+- [Marguerites](https://chrisbkr0210.github.io/stecanotis/produits/marguerites.html) : Efface un défaut de peinture, au point près
+- [Disques abrasifs](https://chrisbkr0210.github.io/stecanotis/produits/disques-abrasifs.html) : Pour poncer bois, métal et plastique
+- [Ponceuses](https://chrisbkr0210.github.io/stecanotis/produits/ponceuses.html) : À main avec aspiration, ou à renvoi d’angle
+- [Supports de disques](https://chrisbkr0210.github.io/stecanotis/produits/supports-de-disques.html) : Velcro, avec ou sans vis
+- [Mousses de lustrage](https://chrisbkr0210.github.io/stecanotis/produits/mousses-de-lustrage.html) : Quatre couleurs, de la plus douce à la plus abrasive
+- [Pâtes de lustrage](https://chrisbkr0210.github.io/stecanotis/produits/pates-de-lustrage.html) : Très abrasive, abrasive, finition
+- [Peaux de mouton](https://chrisbkr0210.github.io/stecanotis/produits/peaux-de-mouton.html) : Le polissage de finition
+- [Tampon collant non-tissé](https://chrisbkr0210.github.io/stecanotis/produits/tampon-collant-non-tisse.html) : Enlève les micropoussières après ponçage
+- [Netotex](https://chrisbkr0210.github.io/stecanotis/produits/netotex.html) : Pour lustrer et essuyer en douceur
+- [Seauclean imprégné Aquabasic](https://chrisbkr0210.github.io/stecanotis/produits/seauclean-impregne-aquabasic.html) : Les lingettes sortent déjà mouillées de dégraissant
+- [Filtres de cabine](https://chrisbkr0210.github.io/stecanotis/produits/filtres-de-cabine.html) : Fibre de verre, carton plissé ou poche
+
+## Industrie
+
+- [Aquabasic](https://chrisbkr0210.github.io/stecanotis/produits/aquabasic.html) : Le dégraissant à base d’eau, de 1 à 1 000 litres
+- [Bluetextra](https://chrisbkr0210.github.io/stecanotis/produits/bluetextra.html) : Boit la graisse et l’huile
+- [Stecartex](https://chrisbkr0210.github.io/stecanotis/produits/stecartex.html) : Pour le mastic et tout ce qui colle
+- [Microfibres](https://chrisbkr0210.github.io/stecanotis/produits/microfibres.html) : Réutilisables, cinq couleurs
+- [Absorbants](https://chrisbkr0210.github.io/stecanotis/produits/absorbants.html) : Tapis et rouleaux contre les fuites
+- [Supports de sacs-poubelle](https://chrisbkr0210.github.io/stecanotis/produits/supports-de-sacs-poubelle.html) : De 600 à 2 500 litres
+- [Couverture ignifuge](https://chrisbkr0210.github.io/stecanotis/produits/couverture-ignifuge.html) : Un textile traité contre le feu
+- [Boîte à disques](https://chrisbkr0210.github.io/stecanotis/produits/boite-a-disques.html) : Range 100 disques abrasifs
+
+## Avions et cars
+
+- [Têtières imprimées](https://chrisbkr0210.github.io/stecanotis/produits/tetieres-imprimees.html) : Votre logo sur chaque siège, en avion comme en car
+- [Serviettes de réveil](https://chrisbkr0210.github.io/stecanotis/produits/serviettes-de-reveil.html) : Humides, en barquette, avec leur pince
+- [Kit confort](https://chrisbkr0210.github.io/stecanotis/produits/kit-confort.html) : Le nécessaire du voyageur, dans sa pochette
+- [Scellés de sûreté](https://chrisbkr0210.github.io/stecanotis/produits/scelles-de-surete.html) : En plastique ou en métal, avec zone d’écriture
+- [Surfastnet](https://chrisbkr0210.github.io/stecanotis/produits/surfastnet.html) : Essuyage doux, pour la finition
+- [Aquaplus](https://chrisbkr0210.github.io/stecanotis/produits/aquaplus.html) : Le dégraissant à base d’eau
+- [Seauclean imprégné Aquaplus](https://chrisbkr0210.github.io/stecanotis/produits/seauclean-impregne-aquaplus.html) : Les lingettes sortent déjà mouillées
+
+## Sols
+
+- [Disque marron](https://chrisbkr0210.github.io/stecanotis/produits/disque-marron.html) : Remet un sol en état, à sec
+- [Disques noirs](https://chrisbkr0210.github.io/stecanotis/produits/disques-noirs.html) : Décapent les sols à rénover
+- [Disque vert](https://chrisbkr0210.github.io/stecanotis/produits/disque-vert.html) : Récure et lave
+- [Disque bleu](https://chrisbkr0210.github.io/stecanotis/produits/disque-bleu.html) : Récure les sols encrassés
+- [Disque rouge](https://chrisbkr0210.github.io/stecanotis/produits/disque-rouge.html) : Lave et prépare le lustrage
+- [Disque tan](https://chrisbkr0210.github.io/stecanotis/produits/disque-tan.html) : Polit et lustre
+- [Disque blanc](https://chrisbkr0210.github.io/stecanotis/produits/disque-blanc.html) : Fait briller un sol propre
+- [Disques aqua et mauve](https://chrisbkr0210.github.io/stecanotis/produits/disques-aqua-et-mauve.html) : Une finition tout en douceur
+
+## Aide
+
+- [Questions](https://chrisbkr0210.github.io/stecanotis/questions.html) : quel produit pour quel travail
