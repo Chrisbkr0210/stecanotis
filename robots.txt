@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://chrisbkr0210.github.io/stecanotis/sitemap.xml

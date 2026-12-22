@@ -1,0 +1,138 @@
+/* ---------- JETONS : tout vient du logo ---------- */
+:root {
+  --encre: #17181a; --gris: #4d5357; --papier: #ffffff; --clair: #eef5dd; --tendre: #dcedb4; --vif: #a6d234; --vert: #84b60f; --fonce: #4c6a08;
+  --badge: linear-gradient(#97c91a, #5a7c09); --charbon: linear-gradient(#474b50, #0b0b0c);
+  --pli: #dfe5d3;
+  /* sept tailles */
+  --t-geant: clamp(2.9rem, 6.9vw, 8rem); --t-titre: clamp(2.5rem, 5.4vw, 6.2rem); --t-gros: clamp(1.6rem, 2.5vw, 2.6rem); --t-ligne: clamp(1.2rem, 1.5vw, 1.5rem);
+  --t-texte: clamp(1.0625rem, 1.25vw, 1.3rem); --t-bouton: 1.0625rem; --t-note: .9375rem;
+  --e1: 8px; --e2: 16px; --e3: 24px; --e4: 40px; --e5: 64px; --e6: 112px;
+  --marge: clamp(20px, 3.4vw, 64px);
+  --courbe: cubic-bezier(.2, .8, .2, 1); --vite: 180ms;
+}
+@font-face { font-family: Familjen; src: url(familjen.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--papier); -webkit-text-size-adjust: 100%; scroll-padding-top: 90px; }
+body { font: 400 var(--t-texte)/1.42 Familjen, "Helvetica Neue", Arial, sans-serif; color: var(--encre); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+h1, h2 { font-weight: 700; line-height: .94; letter-spacing: -.035em; text-wrap: balance; }
+h1 { font-size: var(--t-geant); } h2 { font-size: var(--t-titre); }
+p { text-wrap: pretty; } a { color: inherit; } button, input { font: inherit; color: inherit; }
+::selection { background: var(--vert); color: #fff; }
+:focus-visible { outline: 3px solid var(--encre); outline-offset: 3px; }
+.cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.nb { white-space: nowrap; }
+
+#scene { position: fixed; inset: 0; width: 100%; height: 100lvh; z-index: 0; opacity: 0; transition: opacity 600ms var(--courbe); }
+.pret #scene { opacity: 1; }
+main { position: relative; z-index: 1; }
+
+/* ---------- LA FORME : le badge « NOTIS » du logo, biais à gauche, rond à droite ---------- */
+.badge, .bouton { --h: 56px; --biais: calc(var(--h) * .35); min-height: var(--h); display: inline-flex; align-items: center; justify-content: center; border: 0; text-decoration: none; cursor: pointer; border-radius: 0 var(--h) var(--h) 0; clip-path: polygon(0 0, 100% 0, 100% 100%, var(--biais) 100%); padding: 0 calc(var(--h) * .6) 0 calc(var(--biais) + var(--h) * .34); font-size: var(--t-bouton); font-weight: 600; white-space: nowrap; }
+.bouton { background: var(--charbon); color: #fff; } .bouton:hover { background: var(--badge); } .bouton:active { background: var(--fonce); }
+.bouton:focus-visible, .badge:focus-visible, .teinte:focus-visible { outline: 0; box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 6px var(--encre); }
+
+/* ---------- barre : deux badges posés sur la page, le logo et le menu ---------- */
+.barre { position: fixed; inset: 0 0 auto; z-index: 3; display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; }
+.barre > * { pointer-events: auto; background: var(--papier); height: 84px; display: flex; align-items: center; }
+.logo { padding: 0 56px 0 var(--marge); border-radius: 0 84px 84px 0; } .logo svg { width: 238px; height: auto; display: block; }
+.barre nav { gap: var(--e3); padding: 0 var(--marge) 0 64px; font-size: var(--t-bouton); clip-path: polygon(0 0, 100% 0, 100% 100%, 29px 100%); }
+.barre nav a:not(.bouton) { text-decoration: none; padding: 12px 0; font-weight: 600; } .barre nav a:not(.bouton):hover { color: var(--fonce); }
+.barre .bouton { --h: 48px; }
+
+/* ---------- les scènes ---------- */
+.monde { position: relative; }
+.colle { position: sticky; top: 0; height: 100vh; height: 100svh; padding: var(--e6) var(--marge) var(--e5); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: var(--e3); }
+.monde p { max-width: 23em; }
+#air { height: 118vh; } #couleurs, #liquides, #cabine { height: 150vh; } #carrosserie { height: 230vh; }
+#air h1 { max-width: 5.6em; margin-left: -.04em; } #air p { max-width: 21em; }
+#couleurs .colle { padding-left: 56vw; }
+#carrosserie { color: #fff; } #carrosserie .colle { justify-content: flex-end; } #carrosserie h2 { max-width: 6.2em; }
+#carrosserie .colle::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 62% 78% at 0 100%, #10180bd9 30%, transparent); }
+#liquides .colle { justify-content: flex-start; padding-top: 17vh; } #liquides h2 { max-width: 7em; }
+#cabine h2 { white-space: nowrap; }
+
+/* repères : le nom des produits, posé sur la scène */
+.reperes { position: absolute; inset: 0; pointer-events: none; }
+.repere { --h: 44px; position: absolute; left: 0; top: 0; pointer-events: auto; background: var(--tendre); font-size: var(--t-note); box-shadow: none; }
+.repere:hover { background: var(--badge); color: #fff; }
+.reperes.contenances .repere { --h: 48px; font-size: var(--t-ligne); font-weight: 700; }
+
+/* le choix de couleur : cinq pièces emboîtées comme STECA|NOTIS */
+.teintes { display: flex; padding-top: 34px; }
+.teinte { --s: 24px; position: relative; width: clamp(60px, 6.4vw, 104px); height: 68px; border: 0; padding: 0; margin-left: calc(var(--s) * -1 + 5px); background: none; cursor: pointer; }
+.teinte::before { content: ""; position: absolute; inset: 0; background: linear-gradient(color-mix(in srgb, var(--c), #fff 14%), color-mix(in srgb, var(--c), #000 14%)); clip-path: polygon(0 0, calc(100% - var(--s)) 0, 100% 100%, var(--s) 100%); }
+.teinte:first-child { margin-left: 0; } .teinte:first-child::before { border-radius: 68px 0 0 68px; clip-path: polygon(0 0, calc(100% - var(--s)) 0, 100% 100%, 0 100%); }
+.teinte:last-child::before { border-radius: 0 68px 68px 0; clip-path: polygon(0 0, 100% 0, 100% 100%, var(--s) 100%); }
+.teinte svg { position: absolute; left: -6%; bottom: calc(100% + 4px); width: 118%; color: var(--o, var(--c)); opacity: 0; transition: opacity var(--vite); }
+.teinte:hover svg { opacity: .45; } .teinte[aria-pressed=true] svg { opacity: 1; }
+.teinte:focus-visible { box-shadow: none; } .teinte:focus-visible::after { content: ""; position: absolute; inset: auto 24px -10px; height: 4px; background: var(--encre); }
+
+.champ { display: grid; gap: var(--e1); font-size: var(--t-note); font-weight: 600; }
+.champ input { --h: 64px; height: var(--h); width: min(400px, 86vw); border: 0; background: var(--papier); border-radius: 0 var(--h) var(--h) 0; clip-path: polygon(0 0, 100% 0, 100% 100%, 22px 100%); padding: 0 var(--e4) 0 var(--e4); font-size: var(--t-ligne); font-weight: 600; outline: 0; }
+.champ input:focus { box-shadow: inset 0 -5px 0 var(--fonce); } .champ input::placeholder { color: #5d6459; font-weight: 400; }
+
+/* ---------- le présentoir ---------- */
+#catalogue { position: relative; padding: calc(var(--e6) + 24px) var(--marge) var(--e6); min-height: 100vh; }
+#catalogue .tete { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--e3) var(--e5); } #catalogue h2 { max-width: 8em; } #catalogue .tete p { max-width: 20em; }
+.metiers { display: flex; flex-wrap: wrap; gap: 10px 0; margin: var(--e4) 0; }
+.metiers button { --h: 52px; background: var(--clair); margin-right: -8px; } .metiers button:hover { background: var(--tendre); } .metiers button[aria-pressed=true] { background: var(--badge); color: #fff; }
+.vitrine { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: var(--e4); align-items: start; }
+.vedette { position: sticky; top: 104px; background: var(--clair); border-radius: 0 170px 170px 0; clip-path: polygon(0 0, 100% 0, 100% 100%, 92px 100%); min-height: min(600px, calc(100vh - 128px)); padding: var(--e4) 9% var(--e4) 116px; display: grid; grid-template-rows: 1fr auto; gap: var(--e3); }
+.vedette .image { display: grid; place-items: center; min-height: 0; } .vedette img { display: block; width: auto; height: auto; max-width: 100%; max-height: min(330px, 40vh); min-height: 200px; object-fit: contain; }
+.vedette h3 { font-size: var(--t-gros); line-height: 1; letter-spacing: -.03em; } .vedette p { margin: 10px 0 var(--e3); } .vedette .gestes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e2) var(--e3); }
+.lien { display: inline-flex; align-items: center; background: none; border: 0; padding: 0; min-height: 48px; cursor: pointer; font-size: var(--t-bouton); font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; } .lien:hover { color: var(--fonce); }
+.produits { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--e3) var(--e2); }
+.produits button { width: 100%; height: 100%; display: grid; align-content: start; gap: 10px; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; font-size: var(--t-bouton); font-weight: 600; line-height: 1.2; }
+.produits .im { height: 132px; background: var(--clair); border-radius: 0 66px 66px 0; clip-path: polygon(0 0, 100% 0, 100% 100%, 40px 100%); display: grid; place-items: center; padding: 12px 26px 12px 34px; }
+.produits img { max-width: 100%; max-height: 108px; width: auto; height: auto; display: block; } .produits .sans { font-weight: 400; color: var(--gris); font-size: var(--t-note); line-height: 1.25; }
+.onde { width: 72%; color: var(--vert); opacity: .75; } .onde svg { display: block; width: 100%; height: auto; }
+.produits button:hover .im { background: var(--tendre); } .produits button[aria-pressed=true] .im { background: var(--vif); }
+
+dialog { border: 0; padding: 0; margin: 0 0 0 auto; width: min(620px, 100vw); height: 100dvh; max-height: none; max-width: none; background: var(--papier); color: var(--encre); overscroll-behavior: contain; clip-path: polygon(0 0, 100% 0, 100% 100%, 56px 100%); }
+dialog::backdrop { background: rgb(23 24 26 / .55); }
+.fiche { padding: var(--e3) var(--e4) var(--e4) 88px; display: grid; gap: var(--e3); align-content: start; }
+.fiche h3 { font-size: var(--t-gros); line-height: 1; letter-spacing: -.03em; }
+.fiche img { max-width: 100%; max-height: 240px; width: auto; height: auto; display: block; }
+.fiche details { border-bottom: 1px solid var(--pli); } .fiche summary { min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; font-weight: 600; } .fiche summary::after { content: "+"; font-weight: 400; font-size: 1.6rem; } .fiche details[open] summary::after { content: "–"; } .fiche details li:last-child { border: 0; }
+.fiche ul { padding: 0; list-style: none; } .fiche li { padding: 10px 0; border-bottom: 1px solid var(--pli); }
+.fermer { justify-self: end; }
+
+/* ---------- contact ---------- */
+#contact { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; gap: var(--e4); padding: 46vh var(--marge) var(--e4); }
+#contact h2 { font-size: var(--t-geant); white-space: nowrap; margin-left: -.04em; }
+.joindre { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e3) var(--e5); }
+.tel { font-size: var(--t-gros); font-weight: 700; letter-spacing: -.02em; min-height: 48px; line-height: 48px; text-decoration: none; white-space: nowrap; }
+.pied a { min-height: 44px; display: inline-flex; align-items: center; margin-right: var(--e3); } .pied { align-items: center; display: flex; flex-wrap: wrap; gap: var(--e1) var(--e4); font-size: var(--t-note); padding-top: var(--e3); }
+
+.sans-3d .colle { position: static; height: auto; padding-top: 128px; } .sans-3d #scene, .sans-3d .reperes { display: none; } .sans-3d .monde { height: auto; }
+.sans-3d #couleurs { background: var(--tendre); } .sans-3d #carrosserie { background: #1c2a12; } .sans-3d #liquides { background: var(--clair); } .sans-3d #cabine, .sans-3d #contact { background: var(--vif); }
+
+/* ---------- pages produit, métier, questions ---------- */
+.page { padding: 128px var(--marge) var(--e5); max-width: 1680px; margin: 0 auto; } .page h1 { font-size: var(--t-titre); max-width: 13em; } .page h2 { font-size: var(--t-gros); letter-spacing: -.03em; line-height: 1.05; }
+.fil { font-size: var(--t-note); color: var(--gris); margin-bottom: var(--e3); display: flex; flex-wrap: wrap; gap: 4px 18px; } .fil a, .fil span { min-height: 32px; display: inline-flex; align-items: center; }
+.produit { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: var(--e4) var(--e5); align-items: start; } .produit .photo { background: var(--clair); border-radius: 0 200px 200px 0; clip-path: polygon(0 0, 100% 0, 100% 100%, 100px 100%); min-height: 460px; display: grid; place-items: center; padding: var(--e4) 10% var(--e4) 120px; } .produit .photo img { max-width: 100%; max-height: 420px; width: auto; height: auto; }
+.produit .dit { display: grid; gap: var(--e3); justify-items: start; } .intro { font-size: var(--t-ligne); max-width: 30em; }
+.modeles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: var(--e4); margin-top: var(--e5); } .modeles ul, .faits { list-style: none; padding: 0; margin-top: var(--e2); } .modeles li, .faits li { padding: 12px 0; border-bottom: 1px solid var(--pli); }
+.grille { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: var(--e4) var(--e3); margin-top: var(--e4); } .grille a { text-decoration: none; display: grid; gap: 8px; } .grille b { font-size: var(--t-ligne); line-height: 1.15; } .grille span { color: var(--gris); }
+.grille .im .onde { color: var(--vert); }
+.grille .im { height: 170px; background: var(--clair); border-radius: 0 85px 85px 0; clip-path: polygon(0 0, 100% 0, 100% 100%, 50px 100%); display: grid; place-items: center; padding: 14px 34px 14px 48px; } .grille .im img { max-width: 100%; max-height: 142px; width: auto; height: auto; } .grille a:hover .im { background: var(--tendre); }
+.liens { display: flex; flex-wrap: wrap; gap: 10px 0; margin-top: var(--e3); } .liens .badge { --h: 50px; background: var(--clair); margin-right: -6px; } .liens .badge:hover { background: var(--badge); color: #fff; }
+.questions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: var(--e4) var(--e5); margin-top: var(--e5); } .questions p { margin-top: 12px; max-width: 36em; }
+.bas { background: var(--clair); padding: var(--e4) var(--marge); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--e3) var(--e5); font-size: var(--t-note); } .bas nav { display: flex; flex-wrap: wrap; gap: 0 var(--e3); } .bas a { min-height: 44px; display: inline-flex; align-items: center; } .bas p { max-width: 34em; }
+#catalogue .produits a { text-decoration: none; font-weight: 600; }
+
+@media (max-width: 760px) {
+  .page { padding-top: 96px; } .produit { grid-template-columns: 1fr; } .produit .photo { min-height: 260px; border-radius: 0 110px 110px 0; clip-path: polygon(0 0, 100% 0, 100% 100%, 44px 100%); padding: var(--e3) var(--e4) var(--e3) 60px; } .produit .photo img { max-height: 240px; }
+  .barre > * { height: 68px; } .logo { padding-right: 26px; } .logo svg { width: 146px; } .barre nav { padding: 0 14px 0 26px; } .barre nav a:not(.bouton) { display: none; } .barre .bouton { --h: 44px; padding: 0 20px 0 26px; font-size: var(--t-note); }
+  .colle { padding: 88px var(--marge) 30px; justify-content: flex-end; gap: var(--e2); }
+  #couleurs .colle { padding-left: var(--marge); } #liquides .colle { justify-content: flex-end; padding-top: 88px; }
+  .teintes { width: 100%; } .teinte { flex: 1; --s: 18px; height: 60px; }
+  #cabine .colle::before { content: ""; position: absolute; inset: 40% 0 0; z-index: -1; background: linear-gradient(transparent, var(--vif) 24%); }
+  #carrosserie .colle::before { content: ""; position: absolute; inset: 52% 0 0; z-index: -1; background: linear-gradient(transparent, #12190cd9 40%); }
+  .reperes:not(.contenances) .repere { display: none; } .reperes.contenances .repere { --h: 44px; font-size: var(--t-note); padding-right: 16px; }
+  #contact h2 { font-size: 12.4vw; } #catalogue { padding-top: 104px; }
+  .vitrine { grid-template-columns: 1fr; gap: var(--e3); } .vedette { position: static; min-height: 0; border-radius: 0 90px 90px 0; clip-path: polygon(0 0, 100% 0, 100% 100%, 34px 100%); padding: var(--e3) var(--e4) var(--e3) 50px; } .vedette img { max-height: 210px; min-height: 0; }
+  .produits { grid-template-columns: 1fr 1fr; } .metiers button { --h: 46px; font-size: var(--t-note); padding-right: 22px; }
+  .fiche { padding: var(--e2) var(--e3) var(--e4) 44px; } dialog { clip-path: polygon(0 0, 100% 0, 100% 100%, 24px 100%); }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
