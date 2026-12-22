@@ -1,0 +1,35 @@
+name: images
+on: { push: { branches: ['atelier-**'] } }
+permissions: { contents: read }
+concurrency: { group: "${{ github.ref }}", cancel-in-progress: true }
+jobs:
+  liste:
+    runs-on: ubuntu-latest
+    outputs: { m: "${{ steps.x.outputs.m }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - id: x
+        run: echo "m=$(python3 -c "import json;print(json.dumps(json.load(open('demande.json'))))")" >> $GITHUB_OUTPUT
+  image:
+    needs: liste
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy: { fail-fast: false, matrix: { d: "${{ fromJson(needs.liste.outputs.m) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+      - id: c
+        uses: actions/cache@v4
+        with: { path: ~/blender, key: blender-4.5.14 }
+      - if: steps.c.outputs.cache-hit != 'true'
+        run: mkdir -p ~/blender && curl -fsSL https://download.blender.org/release/Blender4.5/blender-4.5.14-linux-x64.tar.xz | tar xJ -C ~/blender --strip-components=1
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6 >/dev/null
+      - env: { D: "${{ toJson(matrix.d) }}" }
+        run: |
+          python3 - <<'P'
+          import json,os,subprocess,sys
+          d=json.loads(os.environ['D']); a=[os.path.expanduser('~/blender/blender'),'-b','--python-exit-code','3','-P','objets/'+d['objet']+'.py','--','--sortie','sorties/'+d['nom']+'.png']
+          for k,v in d.get('args',{}).items(): a+=['--'+k,str(v)]
+          print(a); sys.exit(subprocess.call(a))
+          P
+      - uses: actions/upload-artifact@v4
+        with: { name: "${{ matrix.d.nom }}", path: "sorties/*.png", retention-days: 5 }
